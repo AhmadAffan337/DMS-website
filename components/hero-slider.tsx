@@ -72,7 +72,7 @@ export function HeroSlider() {
                 <p className="mt-6 max-w-lg text-justify hyphens-auto text-lg leading-relaxed text-muted">{slide.body}</p>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <Link
-                    href="/about-us"
+                    href="/book-a-consultation"
                     className="group inline-flex items-center gap-2 rounded-full bg-navy-900 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(0_0_0/0.5)] transition hover:bg-navy-700"
                   >
                     Get Started

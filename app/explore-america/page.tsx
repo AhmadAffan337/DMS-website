@@ -57,7 +57,11 @@ const sections = [
 export default function ExploreAmericaPage() {
   return (
     <>
-      <PageHero title="Xplore America" crumbs={[{ label: "Xplore America" }]} />
+      <PageHero
+        title="Xplore America"
+        crumbs={[{ label: "Xplore America" }]}
+        videoSrc="/videos/xplore-america.mp4"
+      />
 
       <section className="section">
         <div className="container-x grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">

@@ -58,7 +58,7 @@ export default function Home() {
               eyebrow="We are committed"
               title="To providing you with the best immigration consultancy services"
             />
-            <ButtonLink href="/about-us" variant="outline" className="self-start lg:self-auto">
+            <ButtonLink href="/book-a-consultation" variant="outline" className="self-start lg:self-auto">
               Get Started
             </ButtonLink>
           </div>
@@ -140,7 +140,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <ButtonLink href="/about-us">Get Started</ButtonLink>
+              <ButtonLink href="/book-a-consultation">Get Started</ButtonLink>
               <a href={site.phoneHref} className="flex items-center gap-3">
                 <span className="grid size-12 place-items-center rounded-full bg-navy-50 text-navy-900">
                   <Phone className="size-5" />

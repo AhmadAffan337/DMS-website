@@ -251,10 +251,10 @@ export const stats = [
 
 export const visaTypes = [
   "Green Card (EB1 & EB2 Visa)",
-  "Visitor Visa",
-  "Student Visa & Admission",
+  "Visitors Visa (B1/B2)",
+  "Student Visa (F1) & Admission",
   "Work Visa – H1B",
-  "Business Visa",
+  "Business Visa (B1)",
 ];
 
 export type Country = { slug: string; name: string; flag?: string };
