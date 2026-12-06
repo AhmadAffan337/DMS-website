@@ -98,6 +98,30 @@ const evidence: Group[] = [
   { letter: "O", title: "Any Other Supporting Documents that Strengthens your Profile." },
 ];
 
+/** Rough rendered height of a card: padding plus title (larger, bold) and body text. */
+function cardWeight(g: Group) {
+  const items = g.items?.reduce((sum, it) => sum + it.length + 40, 0) ?? 0;
+  return 180 + g.title.length * 1.5 + (g.note?.length ?? 0) + items;
+}
+
+/** Split cards into two in-order columns whose estimated heights are as close as possible. */
+function splitBalanced(list: Group[]): [Group[], Group[]] {
+  const weights = list.map(cardWeight);
+  const total = weights.reduce((a, b) => a + b, 0);
+  let best = 0;
+  let bestDiff = Infinity;
+  let acc = 0;
+  for (let i = 0; i < list.length; i++) {
+    acc += weights[i];
+    const diff = Math.abs(total - 2 * acc);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = i + 1;
+    }
+  }
+  return [list.slice(0, best), list.slice(best)];
+}
+
 function GroupCard({ g, className = "" }: { g: Group; className?: string }) {
   return (
     <li className={`flex gap-5 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-7 ${className}`}>
@@ -143,9 +167,18 @@ export default function PetitionPage() {
           </div>
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">Evidence for the Petition</h2>
-            <ul className="mt-6 gap-5 md:columns-2">
-              {evidence.map((g) => <GroupCard key={g.letter} g={g} className="mb-5 break-inside-avoid" />)}
-            </ul>
+            {/* Two independent stacks split where their content is roughly equal. The grid stretches
+                both stacks to the same height and the last card in each grows to fill it, so the
+                columns always end level without stretching every card. */}
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {splitBalanced(evidence).map((col, c) => (
+                <ul key={c} className="flex flex-col gap-5">
+                  {col.map((g, i) => (
+                    <GroupCard key={g.letter} g={g} className={i === col.length - 1 ? "md:flex-1" : ""} />
+                  ))}
+                </ul>
+              ))}
+            </div>
           </div>
         </div>
       </section>
