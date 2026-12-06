@@ -132,11 +132,11 @@ export default function Home() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-line bg-surface p-6">
                 <p className="text-sm font-bold uppercase tracking-wider text-brand-600">Mission</p>
-                <p className="mt-2 leading-relaxed text-ink">{aboutIntro.mission}</p>
+                <p className="mt-2 text-justify hyphens-auto leading-relaxed text-ink">{aboutIntro.mission}</p>
               </div>
               <div className="rounded-2xl border border-line bg-surface p-6">
                 <p className="text-sm font-bold uppercase tracking-wider text-brand-600">Vision</p>
-                <p className="mt-2 leading-relaxed text-ink">{aboutIntro.vision}</p>
+                <p className="mt-2 text-justify hyphens-auto leading-relaxed text-ink">{aboutIntro.vision}</p>
               </div>
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-6">
