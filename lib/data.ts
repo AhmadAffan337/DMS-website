@@ -250,6 +250,7 @@ export const stats = [
 ];
 
 export const visaTypes = [
+  "Green Card (EB1 & EB2 Visa)",
   "Visitor Visa",
   "Student Visa & Admission",
   "Work Visa – H1B",
