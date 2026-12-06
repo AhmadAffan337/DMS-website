@@ -35,7 +35,7 @@ export default function PaymentPage() {
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-extrabold sm:text-4xl">Ready to Proceed?</h2>
-            <p className="mt-4 text-lg text-muted">
+            <p className="mt-4 text-justify hyphens-auto [text-align-last:center] text-lg text-muted">
               Click any of the buttons below to complete your payment securely and start enjoying our premium services.
             </p>
           </div>
@@ -59,9 +59,9 @@ export default function PaymentPage() {
               <article key={c.title} className="flex flex-col items-center rounded-3xl border border-line bg-white p-8 text-center shadow-card">
                 <Image src={c.img} alt="" width={500} height={500} className="size-40 rounded-2xl" />
                 <h3 className="mt-6 text-xl font-bold">{c.title}</h3>
-                <p className="mt-2 flex-1 font-serif text-lg italic text-muted">{c.body}</p>
+                <p className="mt-2 flex-1 text-justify hyphens-auto [text-align-last:center] font-serif text-lg italic text-muted">{c.body}</p>
                 {c.href.startsWith("http") ? (
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-brand-700">
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-navy-700">
                     {c.cta} <ArrowUpRight className="size-4" />
                   </a>
                 ) : (
@@ -86,7 +86,7 @@ export default function PaymentPage() {
             ].map((t, i) => (
               <li key={i} className="rounded-3xl border border-line bg-white p-7 shadow-card">
                 <span className="grid size-10 place-items-center rounded-full bg-navy-900 font-bold text-white">{i + 1}</span>
-                <p className="mt-4 leading-relaxed text-muted">{t}</p>
+                <p className="mt-4 text-justify hyphens-auto leading-relaxed text-muted">{t}</p>
               </li>
             ))}
           </ol>
@@ -104,7 +104,7 @@ export default function PaymentPage() {
                       <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-600">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
-                      <span className="break-words">{it}</span>
+                      <span className="break-words text-justify hyphens-auto">{it}</span>
                     </li>
                   ))}
                 </ul>
@@ -118,7 +118,7 @@ export default function PaymentPage() {
         <div className="container-x">
           <div className="mx-auto max-w-3xl rounded-[2rem] border border-line p-8 text-center shadow-card sm:p-12">
             <h2 className="text-2xl font-extrabold sm:text-3xl">Contact Us for Payment Assistance</h2>
-            <p className="mt-3 text-muted">
+            <p className="mt-3 text-justify hyphens-auto [text-align-last:center] text-muted">
               If you have any questions or face challenges during the payment process, don’t hesitate to reach out.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

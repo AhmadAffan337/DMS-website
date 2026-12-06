@@ -25,9 +25,9 @@ export default function BookPage() {
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-3xl bg-navy-900 p-8 text-white">
               <h2 className="text-2xl font-bold !text-white">Have any questions?</h2>
-              <p className="mt-3 text-navy-100">24/7 customer support, we are always ready to answer all your questions</p>
+              <p className="mt-3 text-justify hyphens-auto text-navy-100">24/7 customer support, we are always ready to answer all your questions</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/contact-us" className="rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold transition hover:bg-brand-700">
+                <Link href="/contact-us" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy-950 transition hover:bg-navy-100">
                   Ask Here
                 </Link>
                 <a href={site.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10">
@@ -41,7 +41,7 @@ export default function BookPage() {
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 [&>svg]:size-5">{s.icon}</span>
                   <div>
                     <p className="font-bold text-navy-950">{i + 1}. {s.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{s.body}</p>
+                    <p className="mt-1 text-justify hyphens-auto text-sm leading-relaxed text-muted">{s.body}</p>
                   </div>
                 </li>
               ))}

@@ -16,7 +16,7 @@ export default function CountryListPage() {
       <PageHero title="Country List" crumbs={[{ label: "Country List" }]} />
       <section className="section">
         <div className="container-x">
-          <SectionHeading eyebrow="Country list" title="The Countries we serve for visa & Immigration" />
+          <SectionHeading eyebrow="Country list" title="The Countries We Serve for Visa and Immigration" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {countries.map((c) => (
               <CountryCard key={c.slug} name={c.name} flag={c.flag} />

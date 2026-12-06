@@ -28,7 +28,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow>About us</Eyebrow>
             <h2 className="mt-4 text-3xl font-extrabold leading-[1.12] sm:text-[2.6rem]">We Help Make your Dream a Reality!</h2>
-            <div className="prose-dms mt-6 text-lg">
+            <div className="prose-dms mt-6 text-justify hyphens-auto text-lg">
               <p>
                 At Digital Migration Services, we believe in the transformative power of global talent and its ability to drive
                 innovation, cultural diversity, and economic growth. Our mission is to bridge the gap between exceptional
@@ -87,7 +87,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow>Company background</Eyebrow>
             <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">Company Background</h2>
-            <div className="prose-dms mt-6">
+            <div className="prose-dms mt-6 text-justify hyphens-auto">
               <p>
                 Digital Migration Services was founded on the principle of creating meaningful pathways for talented individuals
                 to achieve their dreams in the United States.
@@ -104,7 +104,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="prose-dms lg:pt-16">
+          <div className="prose-dms text-justify hyphens-auto lg:pt-16">
             <p>
               But our work doesn’t stop there. At Digital Migration Services, we understand that true success extends beyond the
               green card. That’s why we offer services to help clients integrate seamlessly into their new lives, whether it’s
@@ -130,7 +130,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow>Digital Migration Services</Eyebrow>
             <h2 className="mt-4 text-3xl font-extrabold leading-[1.12] sm:text-[2.6rem]">{aboutIntro.title}</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">{aboutIntro.body}</p>
+            <p className="mt-6 text-justify hyphens-auto text-lg leading-relaxed text-muted">{aboutIntro.body}</p>
             <ul className="mt-8 space-y-4">
               {[
                 ["Mission", aboutIntro.mission],
@@ -140,7 +140,7 @@ export default function AboutPage() {
                   <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
                     <Check className="size-3.5" strokeWidth={3} />
                   </span>
-                  <p className="leading-relaxed text-ink"><strong className="text-navy-950">{k}:</strong> {v}</p>
+                  <p className="text-justify hyphens-auto leading-relaxed text-ink"><strong className="text-navy-950">{k}:</strong> {v}</p>
                 </li>
               ))}
             </ul>
@@ -169,7 +169,7 @@ export default function AboutPage() {
               <article key={r.title} className="rounded-3xl border border-line bg-white p-8 shadow-card">
                 <IconBadge>{reasonIcons[i]}</IconBadge>
                 <h3 className="mt-6 text-xl font-bold">{r.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{r.body}</p>
+                <p className="mt-3 text-justify hyphens-auto leading-relaxed text-muted">{r.body}</p>
               </article>
             ))}
           </div>
@@ -190,7 +190,7 @@ export default function AboutPage() {
                   </span>
                 </div>
                 <h3 className="mt-7 text-xl font-bold">{p.title}</h3>
-                <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted">{p.body}</p>
+                <p className="mx-auto mt-3 max-w-sm text-justify hyphens-auto [text-align-last:center] leading-relaxed text-muted">{p.body}</p>
               </li>
             ))}
           </ol>

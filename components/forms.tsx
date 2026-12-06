@@ -77,7 +77,7 @@ export function ContactForm({ withSubject = true, submitLabel = "Send Message" }
       <div className="flex flex-col gap-4 sm:col-span-2">
         <button
           type="submit"
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(224_45_45/0.8)] transition hover:bg-brand-700 sm:w-auto sm:self-start"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(0_0_0/0.5)] transition hover:bg-navy-700 sm:w-auto sm:self-start"
         >
           {submitLabel}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -197,7 +197,7 @@ export function BookingForm() {
       <div className="flex flex-col gap-4 sm:col-span-2">
         <button
           type="submit"
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(224_45_45/0.8)] transition hover:bg-brand-700 sm:w-auto sm:self-start"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(0_0_0/0.5)] transition hover:bg-navy-700 sm:w-auto sm:self-start"
         >
           Request Appointment
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

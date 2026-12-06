@@ -256,7 +256,9 @@ export const visaTypes = [
   "Business Visa",
 ];
 
-export const countries = [
+export type Country = { slug: string; name: string; flag?: string };
+
+export const countries: Country[] = [
   { slug: "korea", name: "Korea", flag: "/images/flags/korea.jpg" },
   { slug: "finland", name: "Finland", flag: "/images/flags/finland.jpg" },
   { slug: "japan", name: "Japan", flag: "/images/flags/japan.jpg" },
@@ -264,6 +266,7 @@ export const countries = [
   { slug: "france", name: "France", flag: "/images/flags/france.jpg" },
   { slug: "germany", name: "Germany", flag: "/images/flags/germany.jpg" },
   { slug: "uk", name: "UK", flag: "/images/flags/uk.jpg" },
+  { slug: "worldwide", name: "Worldwide" },
 ];
 
 export type Testimonial = {

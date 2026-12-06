@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { visaTypes, type NewsPost, type Service, type Testimonial } from "@/lib/data";
-import { ArrowRight, ArrowUpRight, Calendar, Check, Quote, Star } from "./icons";
+import { ArrowRight, ArrowUpRight, Calendar, Check, Globe, Quote, Star } from "./icons";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
@@ -24,7 +24,7 @@ export function ServiceCard({ service }: { service: Service }) {
       </div>
       <div className="flex flex-1 flex-col p-7">
         <h3 className="text-xl font-bold">{service.title}</h3>
-        <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
+        <p className="mt-3 flex-1 text-justify hyphens-auto leading-relaxed text-muted">{service.summary}</p>
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-600">
           View More
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -84,7 +84,7 @@ export function PricingCard({ service, featured = false }: { service: Service; f
         href={`/service/${service.slug}`}
         className={
           "mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition " +
-          (featured ? "bg-brand-600 text-white hover:bg-brand-700" : "bg-navy-50 text-navy-900 hover:bg-navy-900 hover:text-white")
+          (featured ? "bg-white text-navy-950 hover:bg-navy-100" : "bg-navy-50 text-navy-900 hover:bg-navy-900 hover:text-white")
         }
       >
         Get Started <ArrowRight className="size-4" />
@@ -93,23 +93,31 @@ export function PricingCard({ service, featured = false }: { service: Service; f
   );
 }
 
-export function CountryCard({ name, flag }: { name: string; flag: string }) {
+export function CountryCard({ name, flag }: { name: string; flag?: string }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="flex items-center gap-4">
-        <Image
-          src={flag}
-          alt={`${name} flag`}
-          width={56}
-          height={56}
-          className="size-14 rounded-full object-cover ring-4 ring-surface"
-        />
+        {flag ? (
+          <Image
+            src={flag}
+            alt={`${name} flag`}
+            width={56}
+            height={56}
+            className="size-14 rounded-full object-cover ring-4 ring-surface"
+          />
+        ) : (
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-600 text-white ring-4 ring-surface">
+            <Globe className="size-7" />
+          </span>
+        )}
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-brand-600">Visa Service</p>
           <h3 className="text-xl font-bold">{name}</h3>
         </div>
       </div>
-      <p className="mt-5 text-sm font-semibold text-navy-950">Visa & Immigration Services To {name}</p>
+      <p className="mt-5 text-sm font-semibold text-navy-950">
+        {flag ? `Visa & Immigration Services To ${name}` : "Visa & Immigration Services Worldwide"}
+      </p>
       <ul className="mt-3 flex-1 space-y-2">
         {visaTypes.map((v) => (
           <li key={v} className="flex items-center gap-2.5 text-[15px] text-muted">
@@ -145,7 +153,7 @@ export function TestimonialCard({ t }: { t: Testimonial }) {
   return (
     <figure className="flex h-full flex-col rounded-3xl border border-line bg-white p-8 shadow-card">
       <Quote className="size-9 text-brand-600/20" />
-      <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed text-ink">“{t.quote}”</blockquote>
+      <blockquote className="mt-4 flex-1 text-justify hyphens-auto text-[17px] leading-relaxed text-ink">“{t.quote}”</blockquote>
       <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-6">
         <Image src={t.avatar} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
         <div className="flex-1">

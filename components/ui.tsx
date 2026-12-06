@@ -53,7 +53,7 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && (
-        <p className={cx("mt-5 text-lg leading-relaxed", tone === "dark" ? "text-navy-100" : "text-muted")}>
+        <p className={cx("mt-5 text-justify hyphens-auto text-lg leading-relaxed", align === "center" && "[text-align-last:center]", tone === "dark" ? "text-navy-100" : "text-muted")}>
           {intro}
         </p>
       )}
@@ -65,8 +65,8 @@ type ButtonVariant = "primary" | "navy" | "outline" | "ghost-light" | "white";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_10px_24px_-10px_rgb(224_45_45/0.7)] hover:bg-brand-700",
-  navy: "bg-navy-900 text-white shadow-[0_10px_24px_-10px_rgb(0_37_92/0.7)] hover:bg-navy-800",
+    "bg-navy-900 text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)] hover:bg-navy-700",
+  navy: "bg-navy-900 text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.7)] hover:bg-navy-800",
   outline: "border border-navy-200 bg-white text-navy-900 hover:border-navy-900",
   "ghost-light": "border border-white/30 text-white hover:bg-white/10",
   white: "bg-white text-navy-900 hover:bg-navy-50",

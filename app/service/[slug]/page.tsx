@@ -42,14 +42,14 @@ async function ServiceDetail({ params }: { params: PageProps<"/service/[slug]">[
             <div className="mt-12">
               <Eyebrow>{service.category}</Eyebrow>
               <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">What’s included</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted">{service.summary}</p>
+              <p className="mt-5 text-justify hyphens-auto text-lg leading-relaxed text-muted">{service.summary}</p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {service.features.map((f) => (
                   <li key={f} className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
                       <Check className="size-4" strokeWidth={3} />
                     </span>
-                    <span className="leading-relaxed text-ink">{f}</span>
+                    <span className="text-justify hyphens-auto leading-relaxed text-ink">{f}</span>
                   </li>
                 ))}
               </ul>
@@ -68,7 +68,7 @@ async function ServiceDetail({ params }: { params: PageProps<"/service/[slug]">[
                 <p className="mt-2 text-3xl font-extrabold">Contact for pricing</p>
               )}
               <div className="mt-8 space-y-3">
-                <ButtonLink href="/book-a-consultation" className="w-full">Get Started</ButtonLink>
+                <ButtonLink href="/book-a-consultation" variant="white" className="w-full">Get Started</ButtonLink>
                 <ButtonLink href="/service-payment" variant="ghost-light" arrow={false} className="w-full">
                   <CreditCard className="size-4" /> Make Payment
                 </ButtonLink>

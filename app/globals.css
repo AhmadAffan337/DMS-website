@@ -4,17 +4,17 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 
-  /* Brand navy (original #00255C) */
-  --color-navy-50: #eef3fb;
-  --color-navy-100: #d9e3f4;
-  --color-navy-200: #b3c6e8;
-  --color-navy-300: #7f9dd3;
-  --color-navy-500: #2a57a5;
-  --color-navy-600: #12408a;
-  --color-navy-700: #0a3272;
-  --color-navy-800: #052a64;
-  --color-navy-900: #00255c;
-  --color-navy-950: #001634;
+  /* Primary dark scale (was navy #00255C, now black/neutral) */
+  --color-navy-50: #f5f5f5;
+  --color-navy-100: #e5e5e5;
+  --color-navy-200: #d4d4d4;
+  --color-navy-300: #a3a3a3;
+  --color-navy-500: #525252;
+  --color-navy-600: #404040;
+  --color-navy-700: #262626;
+  --color-navy-800: #171717;
+  --color-navy-900: #0a0a0a;
+  --color-navy-950: #000000;
 
   /* Brand red (original #E02D2D) */
   --color-brand-50: #fdf0f0;
@@ -23,13 +23,13 @@
   --color-brand-600: #e02d2d;
   --color-brand-700: #bd1f1f;
 
-  --color-ink: #0e1a2f;
-  --color-muted: #586882;
-  --color-line: #e3e9f2;
-  --color-surface: #f5f8fc;
+  --color-ink: #0a0a0a;
+  --color-muted: #5c5c5c;
+  --color-line: #e5e5e5;
+  --color-surface: #f7f7f7;
 
-  --shadow-card: 0 1px 2px rgb(0 37 92 / 0.04), 0 8px 24px -8px rgb(0 37 92 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(0 37 92 / 0.05), 0 22px 44px -14px rgb(0 37 92 / 0.28);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 22px 44px -14px rgb(0 0 0 / 0.28);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-float: float 7s ease-in-out infinite;
@@ -80,7 +80,7 @@
     @apply py-20 sm:py-28;
   }
   .field {
-    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 shadow-[inset_0_1px_2px_rgb(0_37_92/0.04)] transition focus:border-navy-500 focus:outline-none focus:ring-4 focus:ring-navy-100;
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] transition focus:border-navy-500 focus:outline-none focus:ring-4 focus:ring-navy-100;
   }
   .label {
     @apply mb-1.5 block text-sm font-semibold text-navy-950;
@@ -88,6 +88,94 @@
   .prose-dms p {
     @apply mb-5 leading-relaxed text-muted;
   }
+
+  /* Justified text: let the browser hyphenate shorter words (break after 2+ letters,
+     leave 2+ letters on the next line) so lines are filled by hyphens, not wide gaps. */
+  .hyphens-auto {
+    hyphenate-limit-chars: 5 2 2;
+    -webkit-hyphenate-limit-before: 2;
+    -webkit-hyphenate-limit-after: 2;
+  }
+
+  /* "Live pulse" nav item (More menu → Become a Customer) */
+  .nav-live__label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .nav-live__dot {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1e9e4a;
+  }
+  .nav-live__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+    animation: nav-live-pulse 1.8s ease-out infinite;
+  }
+  .nav-live__text {
+    position: relative;
+  }
+  .nav-live__text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: #d93a2f;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-live__arrow {
+    flex: none;
+  }
+  .nav-live:focus-visible .nav-live__text {
+    color: #d93a2f;
+  }
+  .nav-live:focus-visible .nav-live__text::after {
+    transform: scaleX(1);
+  }
+  /* Hover effects only on devices that really hover, so taps don't leave them stuck on. */
+  @media (hover: hover) {
+    .nav-live:hover .nav-live__text {
+      color: #d93a2f;
+    }
+    .nav-live:hover .nav-live__text::after {
+      transform: scaleX(1);
+    }
+    .nav-live:hover .nav-live__arrow {
+      animation: nav-live-arrow 0.6s ease infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-live__dot::after,
+    .nav-live__arrow {
+      animation: none !important;
+    }
+    .nav-live__text::after {
+      transition: none;
+    }
+  }
+}
+
+@keyframes nav-live-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+@keyframes nav-live-arrow {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

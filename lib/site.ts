@@ -20,22 +20,28 @@ export const site = {
   },
 };
 
-export type NavLink = { label: string; href: string; external?: boolean };
+export type NavLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Renders the item with the animated "live pulse" style in the More menu. */
+  live?: boolean;
+};
 
 export const mainNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about-us" },
   { label: "Services", href: "/our-services" },
+  { label: "Countries We Serve", href: "/country-list" },
+  { label: "Make a Payment", href: "/service-payment" },
   { label: "Xplore America", href: "/explore-america" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact-us" },
 ];
 
 export const moreNav: NavLink[] = [
-  { label: "Make Payment", href: "/service-payment" },
   { label: "Submit Petition Documents", href: "/petition-doc" },
-  { label: "Countries We Serve", href: "/country-list" },
   { label: "Testimonials", href: "/testimonials" },
-  { label: "Stakeholder Signup/Login", href: site.external.stakeholderLogin, external: true },
+  { label: "Become a Customer", href: site.external.stakeholderLogin, external: true, live: true },
   { label: "Join Our Team – Career Jobs in DMS", href: site.external.careers, external: true },
 ];

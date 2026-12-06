@@ -159,7 +159,7 @@ export default function Home() {
       <section className="section bg-surface">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading align="left" eyebrow="Country list" title="The Countries we serve for visa & Immigration" />
+            <SectionHeading align="left" eyebrow="Country list" title="The Countries We Serve for Visa and Immigration" />
             <ButtonLink href="/country-list" variant="outline" className="self-start lg:self-auto">
               All Countries
             </ButtonLink>
@@ -174,7 +174,7 @@ export default function Home() {
 
       {/* Why choose us */}
       <section className="relative isolate overflow-hidden bg-navy-950 py-20 text-white sm:py-28">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(42_87_165/0.45),transparent_60%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(82_82_82/0.45),transparent_60%)]" />
         <Image
           src="/images/misc/map-white.png"
           alt=""

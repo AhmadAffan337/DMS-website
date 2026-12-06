@@ -16,7 +16,7 @@ const groups: Group[] = [
     title: "Identity Document",
     items: [
       "Copy of International Passport",
-      "United States Visa Page,",
+      "United States Visa Page",
       "Form I-94 and Travel History",
       "Birth Certificates",
       "Drivers License Card and/or Certificates",
@@ -98,14 +98,16 @@ const evidence: Group[] = [
   { letter: "O", title: "Any Other Supporting Documents that Strengthens your Profile." },
 ];
 
-function GroupCard({ g }: { g: Group }) {
+function GroupCard({ g, className = "" }: { g: Group; className?: string }) {
   return (
-    <li className="flex gap-5 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-7">
+    <li className={`flex gap-5 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-7 ${className}`}>
       <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-navy-900 text-lg font-extrabold text-white">{g.letter}</span>
-      <div className="min-w-0">
-        <h3 className="text-[17px] font-bold leading-snug">{g.title}</h3>
+      {/* When a card is stretched taller than its content (card A in the grid below),
+          the item list grows and spreads its items so the card has no empty bottom. */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h3 className="text-[17px] font-bold leading-snug [text-wrap:pretty]">{g.title}</h3>
         {g.items && (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 flex flex-1 flex-col justify-between gap-2">
             {g.items.map((it) => (
               <li key={it} className="flex gap-2.5 text-[15px] leading-relaxed text-muted">
                 <FileCheck className="mt-0.5 size-4 shrink-0 text-brand-600" />
@@ -132,14 +134,17 @@ export default function PetitionPage() {
         <div className="container-x space-y-14">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">Personal & professional documents</h2>
+            {/* A (the long list) spans the full height of B, C and D stacked beside it. */}
             <ul className="mt-6 grid gap-5 md:grid-cols-2">
-              {groups.map((g) => <GroupCard key={g.letter} g={g} />)}
+              {groups.map((g, i) => (
+                <GroupCard key={g.letter} g={g} className={i === 0 ? "md:row-span-3" : ""} />
+              ))}
             </ul>
           </div>
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">Evidence for the Petition</h2>
-            <ul className="mt-6 grid gap-5 md:grid-cols-2">
-              {evidence.map((g) => <GroupCard key={g.letter} g={g} />)}
+            <ul className="mt-6 gap-5 md:columns-2">
+              {evidence.map((g) => <GroupCard key={g.letter} g={g} className="mb-5 break-inside-avoid" />)}
             </ul>
           </div>
         </div>
@@ -154,7 +159,7 @@ export default function PetitionPage() {
               href={site.external.petitionUpload}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-semibold transition hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-navy-950 transition hover:bg-navy-100"
             >
               <Upload className="size-5" /> Start Uploading My Documents <ArrowUpRight className="size-4" />
             </a>

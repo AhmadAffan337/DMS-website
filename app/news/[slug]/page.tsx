@@ -38,7 +38,7 @@ async function Article({ params }: { params: PageProps<"/news/[slug]">["params"]
             <Calendar className="size-4" /> {post.date}
             <span className="ml-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600">{post.category}</span>
           </p>
-          <div className="prose-dms mt-6 text-lg">
+          <div className="prose-dms mt-6 text-justify hyphens-auto text-lg">
             <p>{lead}</p>
             <p>{lead}</p>
             <p>
@@ -72,7 +72,7 @@ async function Article({ params }: { params: PageProps<"/news/[slug]">["params"]
               </div>
             ))}
           </div>
-          <div className="prose-dms mt-10 text-lg">
+          <div className="prose-dms mt-10 text-justify hyphens-auto text-lg">
             <p>
               We guide our clients through difficult issues, bringing our insight and judgment to each situation. Our innovative
               approaches create original solutions to our clients’ most complex domestic &amp; multi-jurisdictional deals and
@@ -86,7 +86,7 @@ async function Article({ params }: { params: PageProps<"/news/[slug]">["params"]
           <div className="relative my-10 aspect-[1291/771] overflow-hidden rounded-[2rem]">
             <Image src="/images/news/inline-wide.jpg" alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
           </div>
-          <div className="prose-dms text-lg">
+          <div className="prose-dms text-justify hyphens-auto text-lg">
             <p>
               Our clients every day we anticipate what they want, provide what they need &amp; build relationships. These are the
               concepts that shape our distinctive culture &amp; differentiate us from others.

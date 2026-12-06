@@ -15,7 +15,7 @@ export function FaqList({ items, numbered = false, defaultOpen = 0 }: { items: F
               <Plus className="size-4" strokeWidth={2.4} />
             </span>
           </summary>
-          <p className={"px-6 pb-6 leading-relaxed text-muted sm:px-8 " + (numbered ? "sm:pl-[4.6rem]" : "")}>{item.a}</p>
+          <p className={"px-6 pb-6 text-justify hyphens-auto leading-relaxed text-muted sm:px-8 " + (numbered ? "sm:pl-[4.6rem]" : "")}>{item.a}</p>
         </details>
       ))}
     </div>

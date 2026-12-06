@@ -25,7 +25,7 @@ export function HeroSlider() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f2f6fc_0%,#ffffff_100%)]"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f5f5f5_0%,#ffffff_100%)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -69,11 +69,11 @@ export function HeroSlider() {
                   <span className="font-serif font-normal italic tracking-normal text-brand-600">{slide.highlight}</span>{" "}
                   {slide.trail}
                 </p>
-                <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{slide.body}</p>
+                <p className="mt-6 max-w-lg text-justify hyphens-auto text-lg leading-relaxed text-muted">{slide.body}</p>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <Link
                     href="/about-us"
-                    className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(224_45_45/0.8)] transition hover:bg-brand-700"
+                    className="group inline-flex items-center gap-2 rounded-full bg-navy-900 px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(0_0_0/0.5)] transition hover:bg-navy-700"
                   >
                     Get Started
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -123,7 +123,7 @@ export function HeroSlider() {
                   priority={i === 0}
                   sizes="(min-width: 1024px) 520px, 90vw"
                   className={cx(
-                    "absolute bottom-0 left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_37_92/0.25)]",
+                    "absolute bottom-0 left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_0_0/0.25)]",
                     active && "animate-fade-up",
                   )}
                 />

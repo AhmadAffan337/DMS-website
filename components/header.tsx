@@ -18,9 +18,22 @@ function isActive(pathname: string | null, href: string) {
 function MoreLink({ item, onClick, className }: { item: NavLink; onClick?: () => void; className?: string }) {
   if (item.external) {
     return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
-        {item.label}
-        <ArrowUpRight className="size-3.5 opacity-60" />
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cx(className, item.live && "nav-live")}
+        onClick={onClick}
+      >
+        {item.live ? (
+          <span className="nav-live__label">
+            <span className="nav-live__dot" aria-hidden="true" />
+            <span className="nav-live__text">{item.label}</span>
+          </span>
+        ) : (
+          item.label
+        )}
+        <ArrowUpRight className={cx("size-3.5 opacity-60", item.live && "nav-live__arrow")} />
       </a>
     );
   }
@@ -95,7 +108,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
       <header
         className={cx(
           "sticky top-0 z-50 border-b bg-white/90 backdrop-blur-xl transition-shadow duration-300",
-          scrolled ? "border-line shadow-[0_8px_30px_-12px_rgb(0_37_92/0.18)]" : "border-transparent",
+          scrolled ? "border-line shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)]" : "border-transparent",
         )}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">
@@ -110,7 +123,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -119,12 +132,12 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cx(
-                    "relative rounded-full px-3.5 py-2 text-[15px] font-semibold transition",
+                    "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-semibold transition 2xl:px-3.5 2xl:text-[15px]",
                     active ? "text-brand-600" : "text-navy-950 hover:text-brand-600",
                   )}
                 >
                   {item.label}
-                  {active && <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-brand-600" />}
+                  {active && <span className="absolute inset-x-2.5 -bottom-0.5 2xl:inset-x-3.5 h-0.5 rounded-full bg-brand-600" />}
                 </Link>
               );
             })}
@@ -134,7 +147,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
                 aria-expanded={moreOpen}
                 aria-haspopup="true"
                 onClick={() => setMoreOpen((v) => !v)}
-                className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-semibold text-navy-950 transition hover:text-brand-600"
+                className="flex items-center gap-1 rounded-full px-2.5 py-2 text-[14px] font-semibold text-navy-950 2xl:px-3.5 2xl:text-[15px] transition hover:text-brand-600"
               >
                 More
                 <ChevronDown className={cx("size-4 transition-transform", moreOpen && "rotate-180")} />
@@ -160,13 +173,13 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
           <div className="flex items-center gap-3">
             <Link
               href="/book-a-consultation"
-              className="hidden rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(224_45_45/0.7)] transition hover:bg-brand-700 sm:inline-flex"
+              className="hidden rounded-full bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)] transition hover:bg-navy-700 sm:inline-flex"
             >
               Book Consultation
             </Link>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-full border border-line text-navy-950 lg:hidden"
+              className="grid size-11 place-items-center rounded-full border border-line text-navy-950 xl:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
@@ -180,7 +193,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
       {/* Mobile drawer */}
       <div
         className={cx(
-          "fixed inset-0 z-40 bg-navy-950/40 backdrop-blur-sm transition-opacity lg:hidden",
+          "fixed inset-0 z-40 bg-navy-950/40 backdrop-blur-sm transition-opacity xl:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={close}
@@ -188,7 +201,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
       />
       <aside
         className={cx(
-          "fixed inset-y-0 right-0 z-50 flex w-[min(88vw,380px)] flex-col overflow-y-auto bg-white shadow-lift transition-transform duration-300 lg:hidden",
+          "fixed inset-y-0 right-0 z-50 flex w-[min(88vw,380px)] flex-col overflow-y-auto bg-white shadow-lift transition-transform duration-300 xl:hidden",
           open ? "translate-x-0" : "translate-x-full",
         )}
         aria-label="Mobile menu"
@@ -228,7 +241,7 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
           <Link
             href="/book-a-consultation"
             onClick={close}
-            className="flex w-full justify-center rounded-full bg-brand-600 px-5 py-3.5 font-semibold text-white"
+            className="flex w-full justify-center rounded-full bg-navy-900 px-5 py-3.5 font-semibold text-white"
           >
             Book Consultation
           </Link>

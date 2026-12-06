@@ -64,7 +64,7 @@ export default function ExploreAmericaPage() {
           <div>
             <Eyebrow>Xplore America</Eyebrow>
             <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">Discover the Beauty of the United States</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
+            <p className="mt-6 text-justify hyphens-auto text-lg leading-relaxed text-muted">
               Welcome to America, this is your ultimate guide to uncovering the most breathtaking and inspiring destinations
               across the United States. From majestic natural wonders to iconic landmarks and vibrant cultural hubs, America
               has something for every traveler.
@@ -79,18 +79,18 @@ export default function ExploreAmericaPage() {
       <section className="section bg-surface">
         <div className="container-x space-y-8">
           {sections.map((s, i) => (
-            <article key={s.title} className="grid gap-8 rounded-[2rem] border border-line bg-white p-8 shadow-card sm:p-10 lg:grid-cols-[1fr_1.6fr]">
+            <article key={s.title} className="grid gap-8 rounded-[2rem] border border-line bg-white p-8 shadow-card sm:p-10">
               <div>
                 <span className="font-serif text-5xl italic text-brand-600/30">0{i + 1}</span>
                 <h3 className="mt-2 text-2xl font-extrabold">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{s.intro}</p>
+                <p className="mt-3 max-w-3xl text-justify hyphens-auto leading-relaxed text-muted">{s.intro}</p>
               </div>
-              <ul className="grid gap-4 sm:grid-cols-3">
+              <ul className="grid gap-4 lg:grid-cols-3">
                 {s.items.map(([name, body]) => (
                   <li key={name} className="rounded-2xl bg-surface p-5">
                     <span className="grid size-10 place-items-center rounded-xl bg-navy-900 text-white [&>svg]:size-5">{s.icon}</span>
                     <p className="mt-4 font-bold text-navy-950">{name}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{body}</p>
+                    <p className="mt-1.5 text-justify hyphens-auto text-sm leading-relaxed text-muted">{body}</p>
                   </li>
                 ))}
               </ul>
@@ -102,7 +102,7 @@ export default function ExploreAmericaPage() {
       <section className="section">
         <div className="container-x mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-extrabold sm:text-4xl">Plan Your Adventure</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
+          <p className="mt-4 text-justify hyphens-auto [text-align-last:center] text-lg leading-relaxed text-muted">
             America is a land of endless possibilities. Whether you’re planning a cross-country road trip or seeking out a
             specific destination, we are here to guide you every step of the way.
           </p>

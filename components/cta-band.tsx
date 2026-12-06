@@ -7,7 +7,7 @@ export function CtaBand() {
   return (
     <section className="container-x pb-20 sm:pb-28">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy-900 px-6 py-14 sm:px-14 sm:py-16">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_100%_at_100%_0%,rgb(42_87_165/0.6),transparent_60%),radial-gradient(50%_90%_at_0%_100%,rgb(224_45_45/0.25),transparent_70%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_100%_at_100%_0%,rgb(82_82_82/0.6),transparent_60%),radial-gradient(50%_90%_at_0%_100%,rgb(224_45_45/0.25),transparent_70%)]" />
         <Image
           src="/images/misc/map-white.png"
           alt=""
@@ -18,11 +18,11 @@ export function CtaBand() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="text-3xl font-extrabold leading-tight !text-white sm:text-4xl">Want to Talk to Experts?</h2>
-            <p className="mt-4 max-w-lg text-lg text-navy-100">
+            <p className="mt-4 max-w-lg text-justify hyphens-auto text-lg text-navy-100">
               Find answers to common queries about our services, processes, and how we can support your journey.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/book-a-consultation">Book Consultation Now</ButtonLink>
+              <ButtonLink href="/book-a-consultation" variant="white">Book Consultation Now</ButtonLink>
               <ButtonLink href="/faq" variant="ghost-light">View More FAQs</ButtonLink>
             </div>
           </div>

@@ -24,7 +24,7 @@ export function Footer() {
           <div className="inline-block rounded-2xl bg-white px-4 py-3">
             <Image src="/images/logo.png" alt={site.name} width={330} height={138} className="h-14 w-auto" />
           </div>
-          <p className="mt-6 max-w-sm leading-relaxed text-navy-200">
+          <p className="mt-6 max-w-sm text-justify hyphens-auto leading-relaxed text-navy-200">
             Bridging the gap between global talent and U.S. opportunities, with end-to-end support for
             EB-1A and EB-2 NIW green card programs.
           </p>

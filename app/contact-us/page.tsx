@@ -85,7 +85,7 @@ export default function ContactPage() {
           </div>
           <div className="rounded-[2rem] border border-line bg-white p-8 shadow-card sm:p-12">
             <h2 className="text-3xl font-extrabold">Drop Us A Line</h2>
-            <p className="mt-3 text-muted">Tell us about your goals and we’ll be in touch.</p>
+            <p className="mt-3 text-justify hyphens-auto text-muted">Tell us about your goals and we’ll be in touch.</p>
             <div className="mt-8">
               <ContactForm submitLabel="Contact Us" />
             </div>

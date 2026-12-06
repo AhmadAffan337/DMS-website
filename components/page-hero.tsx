@@ -14,7 +14,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_120%_at_85%_0%,rgb(42_87_165/0.55),transparent_60%),radial-gradient(40%_80%_at_0%_100%,rgb(224_45_45/0.22),transparent_70%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_120%_at_85%_0%,rgb(82_82_82/0.55),transparent_60%),radial-gradient(40%_80%_at_0%_100%,rgb(224_45_45/0.22),transparent_70%)]" />
       <Image
         src="/images/misc/map-white.png"
         alt=""
@@ -40,7 +40,7 @@ export function PageHero({
           </ol>
         </nav>
         <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] !text-white sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy-100">{intro}</p>}
+        {intro && <p className="mt-5 max-w-2xl text-justify hyphens-auto text-lg leading-relaxed text-navy-100">{intro}</p>}
       </div>
       <div className="h-1 bg-brand-600" />
     </section>
