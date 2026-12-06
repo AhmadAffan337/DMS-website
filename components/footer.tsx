@@ -2,12 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/data";
 import { mainNav, moreNav, site } from "@/lib/site";
+import { CopyrightYear } from "./copyright-year";
 import { ArrowUpRight, Chat, Mail, MapPin, Phone } from "./icons";
-
-async function CopyrightYear() {
-  "use cache";
-  return <>{new Date().getFullYear()}</>;
-}
 
 export function Footer() {
   return (
@@ -104,7 +100,7 @@ export function Footer() {
       </div>
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-sm text-navy-300 sm:flex-row">
-          <p>© <CopyrightYear /> {site.name}. All rights reserved.</p>
+          <p>© <CopyrightYear builtYear={new Date().getFullYear()} /> {site.name}. All rights reserved.</p>
           <p className="font-serif text-base italic text-navy-200">{site.tagline}</p>
         </div>
       </div>
