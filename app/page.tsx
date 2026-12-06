@@ -73,7 +73,7 @@ export default function Home() {
                 </span>
                 <IconBadge>{commitmentIcons[i]}</IconBadge>
                 <h3 className="relative mt-6 text-xl font-bold">{c.title}</h3>
-                <p className="relative mt-3 leading-relaxed text-muted">{c.body}</p>
+                <p className="relative mt-3 text-justify hyphens-auto leading-relaxed text-muted">{c.body}</p>
               </article>
             ))}
           </div>
@@ -209,7 +209,7 @@ export default function Home() {
                 <article key={w.title} className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition hover:bg-white/[0.08]">
                   <IconBadge tone="glass">{whyIcons[i]}</IconBadge>
                   <h3 className="mt-5 text-lg font-bold !text-white">{w.title}</h3>
-                  <p className="mt-2 leading-relaxed text-navy-200">{w.body}</p>
+                  <p className="mt-2 text-justify hyphens-auto leading-relaxed text-navy-200">{w.body}</p>
                 </article>
               ))}
             </div>
