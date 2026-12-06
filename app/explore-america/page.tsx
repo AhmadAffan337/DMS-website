@@ -54,6 +54,10 @@ const sections = [
   },
 ];
 
+// Each destination's photo lives at /images/xplore-america/<slug>.jpg, named after its title.
+const imageFor = (name: string) =>
+  `/images/xplore-america/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
+
 export default function ExploreAmericaPage() {
   return (
     <>
@@ -91,10 +95,21 @@ export default function ExploreAmericaPage() {
               </div>
               <ul className="grid gap-4 lg:grid-cols-3">
                 {s.items.map(([name, body]) => (
-                  <li key={name} className="rounded-2xl bg-surface p-5">
-                    <span className="grid size-10 place-items-center rounded-xl bg-navy-900 text-white [&>svg]:size-5">{s.icon}</span>
-                    <p className="mt-4 font-bold text-navy-950">{name}</p>
-                    <p className="mt-1.5 text-justify hyphens-auto text-sm leading-relaxed text-muted">{body}</p>
+                  <li key={name} className="group overflow-hidden rounded-2xl bg-surface">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={imageFor(name)}
+                        alt={name}
+                        fill
+                        sizes="(min-width: 1024px) 360px, 100vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-xl bg-navy-900 text-white shadow-card [&>svg]:size-5">{s.icon}</span>
+                    </div>
+                    <div className="p-5">
+                      <p className="font-bold text-navy-950">{name}</p>
+                      <p className="mt-1.5 text-justify hyphens-auto text-sm leading-relaxed text-muted">{body}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
