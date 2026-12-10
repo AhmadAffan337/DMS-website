@@ -3,9 +3,11 @@ import Link from "next/link";
 import { heroSlides } from "@/lib/data";
 import { site } from "@/lib/site";
 import { BackgroundVideo } from "./background-video";
+import { HeroHeadlineSlider } from "./hero-headline-slider";
 import { ArrowRight, Phone } from "./icons";
 
-const hero = heroSlides[0];
+// Only the headline text goes to the client slider, not the slides' unused image fields.
+const headlines = heroSlides.map(({ lead, highlight, trail }) => ({ lead, highlight, trail }));
 
 export function HomeVideoHero() {
   return (
@@ -21,17 +23,8 @@ export function HomeVideoHero() {
       <h1 className="sr-only">{site.name} — U.S. immigration, visa and green card consultancy</h1>
 
       <div className="container-x relative flex min-h-[620px] items-center py-20 sm:min-h-[680px] lg:min-h-[740px]">
-        <div className="max-w-2xl animate-fade-up">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur">
-            <span className="size-2 rounded-full bg-brand-600" />
-            Digital Migration Services
-          </p>
-          <p className="mt-6 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl xl:text-[4.25rem]">
-            {hero.lead}{" "}
-            <span className="font-serif font-normal italic tracking-normal text-brand-500">{hero.highlight}</span>{" "}
-            {hero.trail}
-          </p>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy-100">{hero.body}</p>
+        <HeroHeadlineSlider slides={headlines}>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy-100">{heroSlides[0].body}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/book-a-consultation"
@@ -65,7 +58,7 @@ export function HomeVideoHero() {
               Creating great opportunities
             </p>
           </div>
-        </div>
+        </HeroHeadlineSlider>
 
         <a
           href={site.phoneHref}
