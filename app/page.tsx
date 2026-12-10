@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CountryCard, NewsCard, PricingCard, ServiceCard, TestimonialCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
-import { HeroSlider } from "@/components/hero-slider";
+import { HomeVideoHero } from "@/components/home-video-hero";
 import { Award, Globe, Headset, Phone, Shield, Users, Zap } from "@/components/icons";
 import { ButtonLink, Eyebrow, IconBadge, SectionHeading } from "@/components/ui";
 import {
@@ -25,7 +25,7 @@ const whyIcons = [<Globe key="a" />, <Shield key="b" />, <Zap key="c" />, <Heads
 export default function Home() {
   return (
     <>
-      <HeroSlider />
+      <HomeVideoHero />
 
       {/* Tagline band */}
       <section className="relative overflow-hidden bg-navy-900">

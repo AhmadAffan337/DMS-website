@@ -83,10 +83,18 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
     setMoreOpen(false);
   };
 
+  // On the home page the header sits see-through over the hero video until the visitor scrolls.
+  const overlay = pathname === "/" && !scrolled;
+
   return (
     <>
       {/* Utility bar */}
-      <div className="hidden bg-navy-950 text-[13px] text-navy-100 md:block">
+      <div
+        className={cx(
+          "relative z-50 hidden border-b text-[13px] text-navy-100 md:block",
+          overlay ? "border-white/10 bg-transparent" : "border-transparent bg-navy-950",
+        )}
+      >
         <div className="container-x flex h-10 items-center justify-between gap-6">
           <p className="flex items-center gap-2">
             <MapPin className="size-4 text-brand-500" />
@@ -107,19 +115,33 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
 
       <header
         className={cx(
-          "sticky top-0 z-50 border-b bg-white/90 backdrop-blur-xl transition-shadow duration-300",
+          "sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300",
+          overlay ? "bg-transparent" : "bg-white/90 backdrop-blur-xl",
           scrolled ? "border-line shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)]" : "border-transparent",
         )}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">
-          <Link href="/" className="shrink-0" onClick={close} aria-label={`${site.name} home`}>
+          <Link href="/" className="relative shrink-0" onClick={close} aria-label={`${site.name} home`}>
+            {/* logo.png has a solid white background, so the see-through header uses a white-on-transparent copy. */}
             <Image
               src="/images/logo.png"
               alt={site.name}
               width={330}
               height={138}
               priority
-              className="h-12 w-auto sm:h-14"
+              className={cx("h-12 w-auto transition-opacity duration-300 sm:h-14", overlay && "opacity-0")}
+            />
+            <Image
+              src="/images/logo-white.png"
+              alt=""
+              width={330}
+              height={138}
+              priority
+              aria-hidden="true"
+              className={cx(
+                "absolute inset-0 h-12 w-auto transition-opacity duration-300 sm:h-14",
+                overlay ? "opacity-100" : "opacity-0",
+              )}
             />
           </Link>
 
@@ -133,7 +155,13 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
                   aria-current={active ? "page" : undefined}
                   className={cx(
                     "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-semibold transition 2xl:px-3.5 2xl:text-[15px]",
-                    active ? "text-brand-600" : "text-navy-950 hover:text-brand-600",
+                    overlay
+                      ? active
+                        ? "text-white"
+                        : "text-white/85 hover:text-brand-500"
+                      : active
+                        ? "text-brand-600"
+                        : "text-navy-950 hover:text-brand-600",
                   )}
                 >
                   {item.label}
@@ -147,7 +175,10 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
                 aria-expanded={moreOpen}
                 aria-haspopup="true"
                 onClick={() => setMoreOpen((v) => !v)}
-                className="flex items-center gap-1 rounded-full px-2.5 py-2 text-[14px] font-semibold text-navy-950 2xl:px-3.5 2xl:text-[15px] transition hover:text-brand-600"
+                className={cx(
+                  "flex items-center gap-1 rounded-full px-2.5 py-2 text-[14px] font-semibold 2xl:px-3.5 2xl:text-[15px] transition",
+                  overlay ? "text-white/85 hover:text-brand-500" : "text-navy-950 hover:text-brand-600",
+                )}
               >
                 More
                 <ChevronDown className={cx("size-4 transition-transform", moreOpen && "rotate-180")} />
@@ -173,13 +204,19 @@ function HeaderInner({ pathname }: { pathname: string | null }) {
           <div className="flex items-center gap-3">
             <Link
               href="/book-a-consultation"
-              className="hidden rounded-full bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)] transition hover:bg-navy-700 sm:inline-flex"
+              className={cx(
+                "hidden rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.45)] transition sm:inline-flex",
+                overlay ? "bg-brand-600 hover:bg-brand-700" : "bg-navy-900 hover:bg-navy-700",
+              )}
             >
               Book Consultation
             </Link>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-full border border-line text-navy-950 xl:hidden"
+              className={cx(
+                "grid size-11 place-items-center rounded-full border transition xl:hidden",
+                overlay ? "border-white/30 text-white" : "border-line text-navy-950",
+              )}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}

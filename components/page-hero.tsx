@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BackgroundVideo } from "./background-video";
 import { ChevronRight } from "./icons";
 
 export function PageHero({
@@ -19,16 +20,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden bg-navy-900 text-white">
       {videoSrc ? (
         <>
-          <video
-            className="pointer-events-none absolute inset-0 -z-10 size-full object-cover"
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          />
+          <BackgroundVideo src={videoSrc} />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/85 via-navy-900/60 to-navy-900/30" />
         </>
       ) : (
